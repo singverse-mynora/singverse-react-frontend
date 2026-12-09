@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { formalArtists, formalTitle, type FormalDocument } from './api'
-import { Artwork } from './shared'
+import { Artwork, assetId, assetUrl } from './shared'
 import type { SongMediaSummary } from './song-media-summary'
 
 interface FormalSongCardsProps {
@@ -45,6 +45,7 @@ export function FormalSongCards({
         const diffs = differenceCounts[item.id] ?? 0
         const isVideo = summary?.isVideo ?? false
         const versionCount = summary?.versionCount
+        const coverUrl = assetUrl(assetId(item.fields.cover))
         return (
           <article
             key={item.id}
@@ -63,6 +64,9 @@ export function FormalSongCards({
                 aria-label={`查看 ${title} 的详情`}
                 onClick={() => onOpen(item)}
               >
+                {wide && !isVideo && coverUrl && (
+                  <img aria-hidden="true" alt="" loading="lazy" decoding="async" className="sv-song-frame-ambient" src={coverUrl} />
+                )}
                 <Artwork
                   cover={item.fields.cover}
                   className={cn(

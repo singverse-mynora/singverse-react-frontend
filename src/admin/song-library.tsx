@@ -260,6 +260,7 @@ export function SongLibrary({ searchParams, lenses, addSource }: { searchParams:
     },
     play: (song: MediaSong) => play(toPlayerSong(song)),
     select: toggleSong,
+    selectAll: (checked: boolean) => setSelection(new Set(checked ? items.map(song => song.id) : [])),
     review: (song: MediaSong) => {
       const params = new URLSearchParams(searchParams)
       params.delete('lens')
@@ -366,11 +367,36 @@ export function SongLibrary({ searchParams, lenses, addSource }: { searchParams:
             {addSource}
           </SongLibraryToolbar>}
         </SongLibraryFilters>
-        {filterChips.length > 0 && <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="当前筛选条件">
+        {(filterChips.length > 0 || status === 'REVIEW') && <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="当前筛选条件">
           {filterChips.map(chip => <FilterChip key={chip.key} label={chip.label} dimension={chip.dimension} onRemove={() => applyFilter(chip.clear)}>{chip.label}</FilterChip>)}
-          <Button type="button" variant="ghost" size="sm" className="h-8 px-2 text-xs text-primary" onClick={clearFilters}>清除筛选</Button>
+          {filterChips.length > 0 && <Button type="button" variant="ghost" size="sm" className="h-8 px-2 text-xs text-primary" onClick={clearFilters}>清除筛选</Button>}
+          {status === 'REVIEW' && <Button asChild variant="outline" size="sm" className="ml-auto h-7 rounded-full px-2.5 text-xs"><Link to="/library/media">设置文件名识别规则</Link></Button>}
         </div>}
-        {status === 'REVIEW' && <Button asChild variant="ghost" className="justify-self-start"><Link to="/library/media">设置如何从文件名认歌</Link></Button>}
+        {selection && <section className="sv-song-toolbar sv-song-batch-bar" data-batch aria-label="处理多个文件">
+                <div className="sv-song-batch-selection">
+                  {view !== 'list' && <label>
+                    <input ref={input => {
+                      batchSelectAll.current = input
+                      if (input) input.indeterminate = selection.size > 0 && !allSelected
+                    }} type="checkbox" className="size-4 shrink-0" checked={allSelected} disabled={loading || !items.length}
+                      onChange={event => setSelection(new Set(event.target.checked ? items.map(song => song.id) : []))} />
+                    全选本页
+                  </label>}
+                  <span role="status">已选 <strong className="tabular-nums">{selection.size}</strong> / {items.length} 个文件</span>
+                  {loading && <p role="status" className="sr-only">正在读取曲库…</p>}
+                </div>
+                <div className="sv-song-batch-actions" role="group" aria-label="对选中的文件执行操作">
+                  <Button type="button" variant="outline" size="sm" disabled={!selection.size}
+                    onClick={() => void navigate('/library/songs/metadata' + selectedParams)}>查找歌曲信息</Button>
+                  <Button type="button" variant="outline" size="sm" disabled={!selection.size || extracting} onClick={() => void extract([...selection], false)}>读取内嵌标签</Button>
+                  <Button type="button" variant="outline" size="sm" disabled={!selection.size || extracting} onClick={() => setConfirmDeep([...selection])}>深度扫描文件</Button>
+                  <Button type="button" variant="outline" size="sm" disabled={!selection.size}
+                    onClick={() => void navigate('/library/classification' + selectedParams)}>用 AI 分类</Button>
+                </div>
+                <div className="sv-song-batch-end">
+                  <Button ref={batchExit} type="button" variant="ghost" size="sm" className="sv-song-batch-exit" onClick={toggleBatchMode}>退出多选</Button>
+                </div>
+        </section>}
         {view !== 'list' && items.length > 0 ? <div aria-busy={loading} className="grid min-w-0 gap-3">
           <SongCards items={items} tags={tagIndex} selection={selection} actions={actions} loading={loading} wide={view === 'wide'} />
           {paginationControls}
@@ -384,31 +410,6 @@ export function SongLibrary({ searchParams, lenses, addSource }: { searchParams:
           {items.length > 0 && <SongTable items={items} tags={tagIndex} sources={sourceLabels} selection={selection} actions={actions} loading={loading}
             visible={visibleColumns} compact={compact} offset={pageIndex * (page?.size ?? pageSize)} pathSearch={!!filters.get('q')} />}
         </DataPanel>}
-        {selection && <section className="sv-song-toolbar sv-song-batch-dock sv-admin-batch-dock sv-panel" data-batch aria-label="处理多个文件">
-                <div className="sv-song-batch-selection">
-                  <label>
-                    <input ref={input => {
-                      batchSelectAll.current = input
-                      if (input) input.indeterminate = selection.size > 0 && !allSelected
-                    }} type="checkbox" className="size-4 shrink-0" checked={allSelected} disabled={loading || !items.length}
-                      onChange={event => setSelection(new Set(event.target.checked ? items.map(song => song.id) : []))} />
-                    全选本页
-                  </label>
-                  <span role="status">已选 <strong className="tabular-nums">{selection.size}</strong> 个文件</span>
-                  {loading && <p role="status" className="sr-only">正在读取曲库…</p>}
-                </div>
-                <div className="sv-song-batch-actions" role="group" aria-label="对选中的文件执行操作">
-                  <Button type="button" variant="outline" size="sm" disabled={!selection.size}
-                    onClick={() => void navigate('/library/songs/metadata' + selectedParams)}>查找歌曲信息</Button>
-                  <Button type="button" variant="outline" size="sm" disabled={!selection.size || extracting} onClick={() => void extract([...selection], false)}>读取文件信息</Button>
-                  <Button type="button" variant="outline" size="sm" disabled={!selection.size || extracting} onClick={() => setConfirmDeep([...selection])}>读取更多文件信息</Button>
-                  <Button type="button" variant="outline" size="sm" disabled={!selection.size}
-                    onClick={() => void navigate('/library/classification' + selectedParams)}>用 AI 分类</Button>
-                </div>
-                <div className="sv-song-batch-end">
-                  <Button ref={batchExit} type="button" variant="ghost" size="sm" className="sv-song-batch-exit" onClick={toggleBatchMode}>退出多选</Button>
-                </div>
-        </section>}
       </section>
       <Dialog open={confirmDeep !== null} onOpenChange={open => { if (!open) setConfirmDeep(null) }}>
         <DialogContent

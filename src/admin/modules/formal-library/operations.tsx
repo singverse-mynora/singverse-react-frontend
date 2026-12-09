@@ -1,4 +1,4 @@
-import { File, ImagePlus, Plus, Video } from 'lucide-react'
+import { File, ImagePlus, Play, Plus } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
@@ -100,7 +100,7 @@ export function Versions({ detail, variant, selectedVariant, songLoading, varian
               <div>实际媒体时长 <strong>{duration(file.fields.durationMs)}</strong></div><div>曲目参考时长 <strong>{duration(detail.document.fields.referenceDurationMs)}</strong></div>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" disabled={location?.state !== 'PRESENT' || variantUnavailable} onClick={() => onPlay(file)}><Video aria-hidden="true" />试听检查</Button>
+              <Button variant="outline" size="sm" disabled={location?.state !== 'PRESENT' || variantUnavailable} onClick={() => onPlay(file)}><Play aria-hidden="true" />试听检查</Button>
               <Button variant="ghost" size="sm" asChild><Link to={`/library/audio-processing?${new URLSearchParams({ song: file.id })}`}>查看原唱与伴奏</Link></Button>
               {file.id !== activeMediaId && <Button variant="ghost" size="sm" disabled={variantUnavailable} onClick={() => onOpenFile(file.id)}><ImagePlus aria-hidden="true" />打开单曲工作台</Button>}
             </div>

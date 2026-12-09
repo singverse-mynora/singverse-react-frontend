@@ -33,10 +33,10 @@ const catalogColumns = [
 type CatalogColumn = (typeof catalogColumns)[number]['id']
 const defaultCatalogColumns: CatalogColumn[] = ['album']
 const indexWidth = 52
-const minTitleWidth = 200
-const specsWidth = 118
-const durationWidth = 76
-const actionsWidth = 252
+const minTitleWidth = 240
+const specsWidth = 116
+const durationWidth = 72
+const actionsWidth = 176
 
 function changeDocument(value: FormalDetail | null, next: FormalDocument) {
   if (!value) return value
@@ -699,7 +699,13 @@ export function FormalSongsView({ searchParams, mediaId, lenses, addSource }: { 
   const shownColumns = catalogColumns.filter(column => visibleColumns.includes(column.id))
   const minWidth = indexWidth + minTitleWidth + specsWidth + durationWidth + actionsWidth + shownColumns.reduce((sum, column) => sum + column.width, 0)
   const tableColumns: WorkbenchColumn<FormalDocument>[] = [
-    { key: 'index', title: selection ? <span className="sr-only">选择</span> : <span title="曲目序号">#</span>, width: indexWidth, align: 'center', className: 'sv-track-cell--lead',
+    { key: 'index', title: selection ? <label className="sv-track-select sv-track-select--head" title={allSelected ? '取消全选本页' : '全选本页'}>
+        <input ref={input => {
+          batchSelectAll.current = input
+          if (input) input.indeterminate = selection.size > 0 && !allSelected
+        }} type="checkbox" className="size-4 accent-primary" aria-label="全选本页" checked={allSelected} disabled={loading || !items.length}
+          onChange={event => setSelection(new Set(event.target.checked ? items.map(song => song.id) : []))} />
+      </label> : <span title="曲目序号">#</span>, width: indexWidth, align: 'center', className: 'sv-track-cell--lead',
       render: (_, item, index) => {
         const title = formalTitle(item)
         return selection ? <label className="sv-track-select">
@@ -722,7 +728,7 @@ export function FormalSongsView({ searchParams, mediaId, lenses, addSource }: { 
           <span className="sv-track-cover-play"><Play className="size-3.5 fill-current" aria-hidden="true" /></span>
         </button>}
         exception={differences > 0 && <button type="button" className="sv-track-alert" disabled={differenceId === item.id}
-          onClick={() => void inspect(item)}>{differences} 项信息待核对</button>} />
+          onClick={() => void inspect(item)}>{differences} 项待核对</button>} />
     } },
     ...shownColumns.map(({ id, name, width }): WorkbenchColumn<FormalDocument> => ({
       key: id, title: name, width, className: id === 'album' ? 'sv-table-desktop-cell' : 'sv-track-cell--extra',
@@ -748,7 +754,7 @@ export function FormalSongsView({ searchParams, mediaId, lenses, addSource }: { 
         const specs = summaries[item.id]?.specs
         return specs ? <span className="sv-track-spec" title={specs}>{specs}</span> : null
       } },
-    { key: 'duration', title: <span className="sv-track-time-heading">时长</span>, width: durationWidth, align: 'right', className: 'sv-table-desktop-cell',
+    { key: 'duration', title: '时长', width: durationWidth, align: 'right', className: 'sv-table-desktop-cell',
       render: (_, item) => {
         const duration = summaries[item.id]?.duration
         return <span className="sv-track-time" aria-label={duration ? undefined : '时长未知'}>{duration ?? '—'}</span>
@@ -757,18 +763,19 @@ export function FormalSongsView({ searchParams, mediaId, lenses, addSource }: { 
       const expanded = expandedId === item.id
       const count = summaries[item.id]?.versionCount
       return <div className="sv-formal-track-actions">
-        <button className="sv-formal-version-button" type="button" aria-label={`${expanded ? '收起' : '展开'} ${formalTitle(item)} 的版本`}
+        <button className="sv-formal-version-button" type="button" data-multi={count !== undefined && count > 1 ? 'true' : undefined}
+          aria-label={`${expanded ? '收起' : '展开'} ${formalTitle(item)} 的版本`}
           title={count === undefined ? '查看版本' : count + ' 个版本'} aria-expanded={expanded}
           onClick={() => setExpandedId(expanded ? '' : item.id)}>
           {count === undefined ? '版本' : <>{count}<span className="sv-formal-version-unit"> 个版本</span></>}<ChevronDown aria-hidden="true" />
         </button>
-        <Button type="button" variant="ghost" size="sm" className="sv-track-reveal sv-formal-track-action"
+        <Button type="button" variant="ghost" size="icon" className="sv-track-reveal sv-formal-track-action size-7"
           aria-label="管理版本" title="管理版本" onClick={() => void openSong(item.id)}>
-          <Layers aria-hidden="true" /><span className="sv-track-action-label">管理版本</span>
+          <Layers className="size-3.5" aria-hidden="true" />
         </Button>
-        <Button type="button" variant="ghost" size="sm" className="sv-track-reveal sv-formal-track-action"
+        <Button type="button" variant="ghost" size="icon" className="sv-track-reveal sv-formal-track-action size-7"
           aria-label="编辑信息" title="编辑信息" onClick={() => setEditing(item)}>
-          <Pencil aria-hidden="true" /><span className="sv-track-action-label">编辑信息</span>
+          <Pencil className="size-3.5" aria-hidden="true" />
         </Button>
       </div>
     } },
@@ -834,6 +841,33 @@ export function FormalSongsView({ searchParams, mediaId, lenses, addSource }: { 
           {querySearch && <FilterChip label={querySearch} onRemove={() => searchCatalog(1, querySource, '')}>{querySearch}</FilterChip>}
           {querySource && <FilterChip label={findSource(querySource)} onRemove={() => searchCatalog(1, '')}>{findSource(querySource)}</FilterChip>}
         </div>}
+        {selection && <section className="sv-song-toolbar sv-song-batch-bar" data-batch aria-label="处理多首歌曲">
+          <div className="sv-song-batch-selection">
+            {view !== 'list' && <label>
+              <input ref={input => {
+                batchSelectAll.current = input
+                if (input) input.indeterminate = selection.size > 0 && !allSelected
+              }} type="checkbox" className="size-4 shrink-0" checked={allSelected} disabled={loading || !items.length}
+                onChange={event => setSelection(new Set(event.target.checked ? items.map(song => song.id) : []))} />
+              全选本页
+            </label>}
+            <span role="status">已选 <strong className="tabular-nums">{selection.size}</strong> / {items.length} 首</span>
+            {loading && <p role="status" className="sr-only">正在读取曲库…</p>}
+          </div>
+          <div className="sv-song-batch-actions" role="group" aria-label="对选中的歌曲执行操作">
+            <Button type="button" variant="outline" size="sm" disabled={!selection.size || batchBusy}
+              onClick={() => void navigateWithSelectedFiles('/library/songs/metadata')}>查找歌曲信息</Button>
+            <Button type="button" variant="outline" size="sm" disabled={!selection.size || batchBusy}
+              onClick={() => void extractSelected(false)}>读取内嵌标签</Button>
+            <Button type="button" variant="outline" size="sm" disabled={!selection.size || batchBusy}
+              onClick={() => void resolveSelectedMediaIds().then(ids => { if (ids.length) setConfirmDeep(ids); else setActionError('选中的歌曲暂无可处理的关联文件') })}>深度扫描文件</Button>
+            <Button type="button" variant="outline" size="sm" disabled={!selection.size || batchBusy}
+              onClick={() => void navigateWithSelectedFiles('/library/classification')}>用 AI 分类</Button>
+          </div>
+          <div className="sv-song-batch-end">
+            <Button ref={batchExit} type="button" variant="ghost" size="sm" className="sv-song-batch-exit" onClick={toggleBatchMode}>退出多选</Button>
+          </div>
+        </section>}
         <ErrorAlert message={error || sourceError} />
         <ErrorAlert message={actionError} />
         {error && <Button variant="outline" size="sm" className="justify-self-start" onClick={refreshList}>重试读取歌曲列表</Button>}
@@ -868,33 +902,6 @@ export function FormalSongsView({ searchParams, mediaId, lenses, addSource }: { 
                 onManage={id => void openSong(item.id, 0, false, id)} /> }}
             columns={tableColumns} />}
         </DataPanel>}
-        {selection && <section className="sv-song-toolbar sv-song-batch-dock sv-admin-batch-dock sv-panel" data-batch aria-label="处理多首歌曲">
-          <div className="sv-song-batch-selection">
-            <label>
-              <input ref={input => {
-                batchSelectAll.current = input
-                if (input) input.indeterminate = selection.size > 0 && !allSelected
-              }} type="checkbox" className="size-4 shrink-0" checked={allSelected} disabled={loading || !items.length}
-                onChange={event => setSelection(new Set(event.target.checked ? items.map(song => song.id) : []))} />
-              全选本页
-            </label>
-            <span role="status">已选 <strong className="tabular-nums">{selection.size}</strong> 首</span>
-            {loading && <p role="status" className="sr-only">正在读取曲库…</p>}
-          </div>
-          <div className="sv-song-batch-actions" role="group" aria-label="对选中的歌曲执行操作">
-            <Button type="button" variant="outline" size="sm" disabled={!selection.size || batchBusy}
-              onClick={() => void navigateWithSelectedFiles('/library/songs/metadata')}>查找歌曲信息</Button>
-            <Button type="button" variant="outline" size="sm" disabled={!selection.size || batchBusy}
-              onClick={() => void extractSelected(false)}>读取文件信息</Button>
-            <Button type="button" variant="outline" size="sm" disabled={!selection.size || batchBusy}
-              onClick={() => void resolveSelectedMediaIds().then(ids => { if (ids.length) setConfirmDeep(ids); else setActionError('选中的歌曲暂无可处理的关联文件') })}>读取更多文件信息</Button>
-            <Button type="button" variant="outline" size="sm" disabled={!selection.size || batchBusy}
-              onClick={() => void navigateWithSelectedFiles('/library/classification')}>用 AI 分类</Button>
-          </div>
-          <div className="sv-song-batch-end">
-            <Button ref={batchExit} type="button" variant="ghost" size="sm" className="sv-song-batch-exit" onClick={toggleBatchMode}>退出多选</Button>
-          </div>
-        </section>}
       </div>
       <Dialog open={confirmDeep !== null} onOpenChange={open => { if (!open) setConfirmDeep(null) }}>
         <DialogContent

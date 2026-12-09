@@ -65,12 +65,19 @@ html:is([data-entry="admin"], [data-entry="downloads"]) ::-webkit-scrollbar-corn
 @media (forced-colors: none) {
   /* Reserve space for the indicator even on compact selects with horizontal padding utilities. */
   select:not([multiple], [size]:not([size="1"])) {
+    -webkit-appearance: none;
+    -moz-appearance: none;
     appearance: none;
+    line-height: normal;
     padding-inline-end: 1.625rem;
     background-image: url("/assets/chevron-down.svg");
     background-repeat: no-repeat;
     background-size: 1rem;
     background-position: right 0.5rem center;
+  }
+
+  select:not([multiple], [size]:not([size="1"]))::picker-icon {
+    display: none;
   }
 
   select:not([multiple], [size]:not([size="1"])):dir(rtl) {

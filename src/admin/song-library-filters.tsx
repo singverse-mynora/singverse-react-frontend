@@ -152,7 +152,7 @@ export function SongLibraryFilters({ children, sources, labels, tags, sourceId, 
                       return <label key={tag.id} className="relative inline-flex min-h-11 min-w-11 max-w-full cursor-pointer items-center">
                         <input type="checkbox" className="peer absolute inset-0 m-0 size-full cursor-pointer opacity-0" checked={selected} aria-description={countLabel}
                           onChange={event => onChange({ tagIds: (event.target.checked ? [...selectedTags, tag.id] : selectedTags.filter(id => id !== tag.id)).join(',') })} />
-                        <span data-dimension={dimension} data-selected={selected || undefined} title={countLabel}
+                        <span data-dimension={dimension} data-selected={selected || undefined} data-empty={tag.count === 0 ? '' : undefined} title={countLabel}
                           className="sv-song-tag inline-flex min-h-7 max-w-full items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-medium wrap-anywhere peer-hover:border-current peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2">
                           <Check className={cn('size-3 shrink-0', !selected && 'invisible')} aria-hidden="true" />
                           {tag.name}

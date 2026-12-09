@@ -131,6 +131,7 @@ type Actions = {
   detail: (song: MediaSong, button: HTMLButtonElement) => void
   play: (song: MediaSong, button: HTMLButtonElement) => void
   select: (id: string, selected: boolean) => void
+  selectAll?: (selected: boolean) => void
   review: (song: MediaSong) => string
 }
 
@@ -166,12 +167,14 @@ export function TrackIdentity({ title, artists, artwork, version, collection, ex
           <span className="truncate" title={title}>{title}</span>
           {version && <span className="sv-track-version">{version}</span>}
         </span>
+      </button>
+      <div className="sv-track-meta-line">
         <span className="sv-track-byline">
           <span className="truncate" title={artists}>{artists}</span>
           {collection && <span className="sv-track-mobile-collection truncate" title={collection}>· {collection}</span>}
         </span>
-      </button>
-      {exception}
+        {exception}
+      </div>
     </div>
   </div>
 }
@@ -301,9 +304,15 @@ export function SongTable({ items, tags, sources, selection, actions, loading, v
   const minWidth = trackNumberWidth + minimumIdentityWidth + specsWidth + timeWidth + chosen.reduce((width, column) => width + column.width, 0)
   const showMobileCollection = visible.includes('location') && !pathInSummary
   const sourceName = (song: MediaSong) => sources[song.sourceId ?? ''] || song.sourceName
+  const allSelected = items.length > 0 && items.every(song => selection?.has(song.id))
   const tableColumns: WorkbenchColumn<MediaSong>[] = [
     {
-      key: 'number', title: selection ? <span className="sr-only">选择</span> : <span title="曲目序号">#</span>,
+      key: 'number', title: selection ? <label className="sv-track-select sv-track-select--head" title={allSelected ? '取消全选本页' : '全选本页'}>
+        <input ref={input => {
+          if (input) input.indeterminate = selection.size > 0 && !allSelected
+        }} type="checkbox" className="size-4 accent-primary" aria-label="全选本页" checked={allSelected} disabled={loading || !items.length}
+          onChange={event => actions.selectAll?.(event.target.checked)} />
+      </label> : <span title="曲目序号">#</span>,
       width: trackNumberWidth, fixed: 'left', align: 'center', className: 'sv-track-cell--lead',
       render: (_, song, index) => {
         const title = trackTitle(song)
