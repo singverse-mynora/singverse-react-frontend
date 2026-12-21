@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Clock3, Disc3, Download, Heart, LibraryBig, ListChecks, Mic, Monitor, Play, Plus, QrCode } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Clock3, Disc3, Download, FolderOpen, Heart, LibraryBig, ListChecks, Mic, Monitor, Play, Plus, QrCode } from 'lucide-react'
 import { QRCodeCanvas } from '@rc-component/qrcode'
 import { lazy, Suspense, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
@@ -75,7 +75,7 @@ function ActiveTasksBar({ taskRead, snapshot }: { taskRead: Resource<TaskPage> &
   return <div className="sv-overview-task-bar sv-motion-route" role="status" aria-label="运行中任务">
     <Link className="sv-overview-task-link" to={'/system/tasks/' + encodeURIComponent(primary.id)}>
       <span className="sv-overview-task-dot sv-status-breathe" aria-hidden="true" />
-      <Clock3 className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+      <Clock3 className="size-3.5 shrink-0 text-foreground" aria-hidden="true" />
       <strong className="truncate">{primary.name}</strong>
       <span className="sv-overview-task-meta">{statusNames[primary.status] ?? primary.status} · {progressText(primary)}</span>
       {typeof primary.progress?.percent === 'number' && <Progress value={primary.progress.percent} max={100} aria-label={primary.name + '进度'} className="sv-overview-task-progress" />}
@@ -98,10 +98,10 @@ function PartyQr() {
       <DialogDescription className="sr-only">亲友点歌页二维码</DialogDescription>
     </DialogHeader>}>
       <figure className="grid justify-items-center gap-3 text-center">
-        <div className="rounded-2xl bg-white p-3 shadow-xs">
+        <div className="rounded-xl bg-white p-3 shadow-xs">
           <QRCodeCanvas value={url} size={188} level="M" marginSize={0} role="img" aria-label="亲友点歌页二维码" />
         </div>
-        <figcaption className="min-w-0 wrap-anywhere text-xs text-primary">
+        <figcaption className="min-w-0 wrap-anywhere text-xs text-foreground">
           <a href={url} target="_blank" rel="noopener" className="rounded-sm underline-offset-4 hover:underline">{url}</a>
         </figcaption>
       </figure>
@@ -133,7 +133,7 @@ function LivingSceneCard() {
     <div className="sv-overview-living">
       <div className="sv-overview-living-stage" data-tone={tone}>
         <div className="sv-overview-living-icon">
-          <Monitor size={19} aria-hidden="true" />
+          <Monitor size={18} aria-hidden="true" />
         </div>
         <div className="sv-overview-living-copy" role="status" aria-label={!devices && !failed ? '正在读取客厅大屏状态' : undefined}>
           {!devices && !failed ? (
@@ -144,7 +144,7 @@ function LivingSceneCard() {
           ) : (
             <>
               <div className="sv-overview-living-title">
-                <i className={tone !== 'idle' ? 'sv-status-breathe' : undefined} aria-hidden="true" />
+                <i aria-hidden="true" />
                 <strong className="truncate" title={statusText}>{statusText}</strong>
               </div>
               {subBadge && <span className="sv-overview-living-chip">{subBadge}</span>}
@@ -179,17 +179,60 @@ export function OverviewView() {
   useEffect(() => { if (!detailId) setOpener(undefined) }, [detailId])
 
   const data = overview.data
-  const { library, sources, review, recentSongs, playlists } = data ?? {}
-  const recent = recentSongs?.slice(0, 3)
+  const { library, sources, review, recentSongs, playlists, playback30d } = data ?? {}
+  const recent = recentSongs?.slice(0, 4)
   const failedSource = sources?.failedTotal === 1 ? sources.failed[0] : undefined
   const reviewTotal = (library?.reviewSongs ?? 0) + (review?.metadataBatch?.review ?? 0) + (review?.classification.reviewItems ?? 0)
 
   const microAlerts = [
-    account.defaultPassword && { label: '默认密码', to: '/system/parameters', tone: 'danger' as const },
+    account.defaultPassword && { label: '默认密码待修改', to: '/system/parameters', tone: 'danger' as const },
     !!sources?.failedTotal && { label: `来源异常 ${fmt(sources.failedTotal)}`, to: failedSource ? '/library/media?' + new URLSearchParams({ source: failedSource.id }) : '/library/media', tone: 'warning' as const },
-    reviewTotal > 0 && { label: `待整理 ${fmt(reviewTotal)}`, to: reviewInboxPath, tone: 'neutral' as const },
-    !!review?.missingFeedbackPending && { label: `心愿 ${fmt(review.missingFeedbackPending)}`, to: '/library/missing-feedback', tone: 'neutral' as const },
+    !!review?.missingFeedbackPending && { label: `缺歌心愿 ${fmt(review.missingFeedbackPending)}`, to: '/library/missing-feedback', tone: 'neutral' as const },
   ].filter((item): item is { label: string; to: string; tone: 'danger' | 'warning' | 'neutral' } => Boolean(item))
+
+  const loadingOverview = !data && !overview.error
+  const statItems = [
+    {
+      label: '曲库曲目',
+      value: library ? fmt(library.formalSongs || library.totalSongs) : '—',
+      sub: library
+        ? (library.formalSongs > 0 && library.totalSongs !== library.formalSongs
+            ? `${fmt(library.totalSongs)} 个媒体文件`
+            : `${fmt(library.formalVariants || library.totalSongs)} 个版本`)
+        : '曲库汇总',
+      to: '/library/songs',
+      icon: Disc3,
+      tone: 'default' as const,
+    },
+    {
+      label: '歌曲来源',
+      value: sources ? fmt(sources.total) : '—',
+      sub: sources
+        ? (sources.failedTotal > 0 ? `${fmt(sources.failedTotal)} 个异常` : sources.total > 0 ? '全部正常' : '尚未接入目录')
+        : '目录与 WebDAV',
+      to: '/library/media',
+      icon: FolderOpen,
+      tone: sources && sources.failedTotal > 0 ? 'warning' as const : 'default' as const,
+    },
+    {
+      label: '待整理',
+      value: data && (library || review) ? fmt(reviewTotal) : '—',
+      sub: reviewTotal > 0 ? '信息核对与分类建议' : '当前无待处理项',
+      to: reviewInboxPath,
+      icon: ListChecks,
+      tone: reviewTotal > 0 ? 'accent' as const : 'default' as const,
+    },
+    {
+      label: '近 30 天点唱',
+      value: playback30d ? fmt(playback30d.effectivePlays) : '—',
+      sub: playback30d
+        ? (playback30d.playedSongs > 0 ? `累计点唱 ${fmt(playback30d.playedSongs)} 首` : '暂无点唱记录')
+        : '客厅与管理端播放',
+      to: '/library/playback-history',
+      icon: Mic,
+      tone: 'default' as const,
+    },
+  ]
 
   const popularItems: PopularSong[] = [...(popular.data ?? [])].sort((a, b) => b.playCount - a.playCount)
   const showRanking = popularItems.length > 0 || !!popular.error
@@ -201,10 +244,10 @@ export function OverviewView() {
   return <AdminPage className="sv-overview" aria-label="家庭音乐概览">
     <header className="sv-overview-topbar">
       <div className="sv-overview-title-cluster">
-        <h1 className="sv-text-title-lg">首页</h1>
+        <h1 className="sv-text-title-lg">曲库概览</h1>
         {!!microAlerts.length && <nav className="sv-overview-micro-alerts" aria-label="状态提醒">
           {microAlerts.map(item => <Link key={item.to} to={item.to} className="sv-overview-micro-pill" data-tone={item.tone}>
-            <i className={item.tone !== 'neutral' ? 'sv-status-breathe' : undefined} aria-hidden="true" />
+            <i aria-hidden="true" />
             <span>{item.label}</span>
           </Link>)}
         </nav>}
@@ -220,14 +263,37 @@ export function OverviewView() {
     <ActiveTasksBar taskRead={tasks} snapshot={data?.tasks ?? null} />
     {overview.error && <Retry text={overview.error} retry={overview.retry} />}
 
+    <section aria-label="曲库核心指标" className="sv-overview-stats sv-motion-stagger" style={{ '--stagger-index': 0 } as CSSProperties}>
+      {statItems.map(stat => {
+        const Icon = stat.icon
+        return <Link key={stat.label} to={stat.to} className="sv-overview-stat" data-tone={stat.tone}>
+          <div className="sv-overview-stat-head">
+            <span>{stat.label}</span>
+            <Icon aria-hidden="true" />
+          </div>
+          {loadingOverview ? (
+            <div className="grid gap-2 pt-1" aria-hidden="true">
+              <div className="sv-skeleton sv-skeleton-line h-6 w-14 rounded-md" />
+              <div className="sv-skeleton sv-skeleton-line h-3 w-24 opacity-70" />
+            </div>
+          ) : (
+            <>
+              <strong>{stat.value}</strong>
+              <small>{stat.sub}</small>
+            </>
+          )}
+        </Link>
+      })}
+    </section>
+
     <div className="sv-overview-top">
-      <Section title="最近入库" to="/library/songs?lens=songs" action="全部歌曲" index={0}>
+      <Section title="最近入库" to="/library/songs?lens=songs" action="全部歌曲" index={1}>
         <div className="sv-overview-recent-body">
           {data && !recent && <Retry text="读取失败" retry={overview.retry} />}
-          {!data && !overview.error && <div className="sv-overview-recent-grid" role="status" aria-label="正在读取最近入库">
-            {Array.from({ length: 3 }, (_, index) => (
+          {loadingOverview && <div className="sv-overview-recent-grid" role="status" aria-label="正在读取最近入库">
+            {Array.from({ length: 4 }, (_, index) => (
               <div className="sv-overview-recent-card" key={index} aria-hidden="true">
-                <div className="sv-skeleton sv-skeleton-cover aspect-video w-full rounded-[14px]" />
+                <div className="sv-skeleton sv-skeleton-cover aspect-square w-full rounded-[10px]" />
                 <div className="sv-overview-caption gap-1.5 pt-1">
                   <div className="sv-skeleton sv-skeleton-line h-3.5 w-3/4" />
                   <div className="sv-skeleton sv-skeleton-line h-2.5 w-1/2 opacity-70" />
@@ -237,6 +303,7 @@ export function OverviewView() {
           </div>}
           {recent?.length === 0 && <div className="sv-overview-empty">
             <Disc3 aria-hidden="true" />
+            <span>曲库中还没有歌曲</span>
             <Button asChild variant="outline" size="sm"><Link to="/library/media?add=LOCAL"><Plus aria-hidden="true" />添加来源</Link></Button>
           </div>}
           {!!recent?.length && <div className="sv-overview-recent-grid">
@@ -247,14 +314,14 @@ export function OverviewView() {
               const title = cleanDisplayTitle(rawTitle)
               const artist = songArtists(song).join(' / ')
               return <article key={song.id} className="sv-overview-recent-card sv-motion-stagger" style={{ '--stagger-index': idx + 1 } as CSSProperties}>
-                <button className="sv-overview-cover" data-audio={!video || undefined} type="button" aria-label={'立即点唱 ' + title} onClick={() => play(current)}>
-                  <SongCover songId={song.id} title={title} artist={artist} metadata={song.metadata} ambient={!video}
-                    className={video ? 'size-full rounded-none ring-0' : 'h-full w-auto aspect-square rounded-none ring-0'} />
+                <button className="sv-overview-cover" type="button" aria-label={'立即点唱 ' + title} onClick={() => play(current)}>
+                  <SongCover songId={song.id} title={title} artist={artist} metadata={song.metadata} trimLetterbox={video}
+                    className="size-full rounded-none ring-0" />
                   {(current.specs || video) && <span className={'sv-media-spec ' + (video ? 'is-video' : '')}>{current.specs || 'MV'}</span>}
-                  <span className="sv-overview-play"><Play fill="currentColor" aria-hidden="true" />点唱</span>
+                  <span className="sv-overview-play" aria-hidden="true"><Play fill="currentColor" /></span>
                 </button>
                 <div className="sv-overview-caption">
-                  <Link to={detailLink(song.id)} onClick={event => setOpener(event.currentTarget)} className="truncate rounded-sm text-sm font-semibold hover:text-primary" title={rawTitle}>{title}</Link>
+                  <Link to={detailLink(song.id)} onClick={event => setOpener(event.currentTarget)} className="truncate rounded-sm text-[13.5px] font-semibold hover:underline" title={rawTitle}>{title}</Link>
                   {artist && <p className="truncate text-xs text-muted-foreground">{artist}</p>}
                 </div>
               </article>
@@ -273,8 +340,8 @@ export function OverviewView() {
         {!!popularItems.length && <ol className="sv-overview-ranking">{popularItems.map((song, index) => <li className="sv-overview-line sv-motion-stagger"
           style={{ '--stagger-index': index } as CSSProperties} key={song.songId}>
           <span className="sv-overview-rank">{index + 1}</span>
-          <SongCover songId={song.songId} title={cleanDisplayTitle(song.title)} artist={song.artists.join(' / ')} className="size-10 rounded-[10px]" />
-          <Link className="min-w-0 grow hover:text-primary" to={detailLink(song.songId)} onClick={event => setOpener(event.currentTarget)}>
+          <SongCover songId={song.songId} title={cleanDisplayTitle(song.title)} artist={song.artists.join(' / ')} className="size-10 rounded-[8px]" />
+          <Link className="min-w-0 grow hover:underline" to={detailLink(song.songId)} onClick={event => setOpener(event.currentTarget)}>
             <strong className="block truncate">{cleanDisplayTitle(song.title)}</strong>
             {!!song.artists.length && <small className="block truncate">{song.artists.join(' / ')}</small>}
           </Link>
@@ -284,30 +351,27 @@ export function OverviewView() {
         </li>)}</ol>}
       </Section>}
 
-      <section aria-label="歌单与红心" className="sv-overview-collections-block sv-motion-stagger" style={{ '--stagger-index': showRanking ? 3 : 2 } as CSSProperties}>
-        <header className="sv-overview-heading">
-          <h2>歌单与红心</h2>
-          <Link to="/library/playlists">查看全部<ArrowRight aria-hidden="true" /></Link>
-        </header>
+      <Section title="歌单与红心" to="/library/playlists" index={showRanking ? 3 : 2}>
         {data && !playlists && <Retry text="读取失败" retry={overview.retry} />}
         <div className={showRanking ? 'sv-overview-collections is-column' : 'sv-overview-collections'}>
-          <Link className="sv-overview-collection-card is-favorites sv-motion-card" to="/library/favorites">
+          <Link className="sv-overview-collection-card is-favorites" to="/library/favorites">
             <span className="sv-overview-collection-icon"><Heart aria-hidden="true" /></span>
             <span className="sv-overview-collection-copy">
               <strong>家庭红心收藏</strong>
+              <small>全家人常点与喜爱</small>
             </span>
             <ArrowRight className="sv-overview-collection-arrow" aria-hidden="true" />
           </Link>
-          {!data && !overview.error && Array.from({ length: 3 }, (_, index) => (
+          {loadingOverview && Array.from({ length: 3 }, (_, index) => (
             <div key={`pl-sk-${index}`} className="sv-overview-collection-card pointer-events-none" aria-hidden="true">
-              <span className="sv-skeleton sv-skeleton-cover size-9 rounded-[10px]" />
+              <span className="sv-skeleton sv-skeleton-cover size-9 rounded-[8px]" />
               <span className="sv-overview-collection-copy gap-1.5">
                 <span className="sv-skeleton sv-skeleton-line block h-3 w-20" />
                 <span className="sv-skeleton sv-skeleton-line block h-2.5 w-10 opacity-70" />
               </span>
             </div>
           ))}
-          {playlists?.slice(0, showRanking ? 3 : 5).map(list => <Link key={list.id} className="sv-overview-collection-card sv-motion-card"
+          {playlists?.slice(0, showRanking ? 3 : 5).map(list => <Link key={list.id} className="sv-overview-collection-card"
             to={'/library/playlists?' + new URLSearchParams({ playlist: list.id })}>
             <span className="sv-overview-collection-icon"><LibraryBig aria-hidden="true" /></span>
             <span className="sv-overview-collection-copy">
@@ -317,7 +381,7 @@ export function OverviewView() {
             <ArrowRight className="sv-overview-collection-arrow" aria-hidden="true" />
           </Link>)}
         </div>
-      </section>
+      </Section>
     </div>
 
     {detailId && <Suspense fallback={null}>

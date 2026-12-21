@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 
 export function Card({ className, ...props }: ComponentProps<'div'>) {
   return <div data-slot="card" className={cn(
-    'flex flex-col gap-5 rounded-[var(--sv-radius-lg)] border border-[var(--border-subtle)] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] py-5 text-card-foreground shadow-[var(--surface-highlight),var(--shadow-sm)]',
+    'flex flex-col gap-5 rounded-[var(--sv-radius-lg)] border border-[var(--border)] bg-card py-5 text-card-foreground shadow-[var(--shadow-xs)]',
     className,
   )} {...props} />
 }

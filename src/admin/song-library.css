@@ -33,10 +33,10 @@
 }
 
 .sv-song-card {
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border);
   border-radius: var(--sv-radius-md);
-  background: color-mix(in oklab, var(--card) 92%, transparent);
-  box-shadow: var(--surface-highlight), var(--shadow-xs);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
 }
 
 .sv-song-card-media {
@@ -65,9 +65,9 @@
   .sv-song-card-play { pointer-events: none; opacity: 0; translate: 0 4px; }
 
   .sv-song-card:hover {
-    background-color: var(--card-hover);
-    border-color: color-mix(in oklab, var(--primary) 22%, var(--border-subtle));
-    box-shadow: var(--surface-highlight), var(--shadow-md);
+    background-color: var(--card);
+    border-color: var(--control-border);
+    box-shadow: var(--shadow-sm);
   }
   .sv-song-card:is(:hover, :focus-within) .sv-song-card-cover::after { opacity: 1; }
   .sv-song-card:is(:hover, :focus-within) .sv-song-card-duration { translate: -3.25rem 0; }
@@ -89,7 +89,7 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .sv-song-card:hover { transform: translateY(-2px); }
+  .sv-song-card:hover { transform: translateY(-1px); }
   .sv-song-card:hover .sv-song-card-artwork { transform: scale(1.03); }
 }
 
@@ -123,10 +123,10 @@
   gap: 12px;
   margin-block-start: 8px;
   padding: 16px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--sv-radius-md);
-  background: color-mix(in oklab, var(--card) 82%, transparent);
-  box-shadow: var(--surface-highlight), var(--shadow-xs);
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
 }
 
 .sv-song-filter-fields { display: grid; align-items: end; grid-template-columns: repeat(2, minmax(0, 16rem)) auto; gap: 10px; }
@@ -281,11 +281,11 @@
 .sv-song-grid-spec { position: absolute; top: 8px; left: 8px; pointer-events: none; background: rgb(16 18 28 / 54%); color: rgb(255 255 255 / 92%); border: 1px solid rgb(255 255 255 / 16%); backdrop-filter: blur(10px); }
 .sv-song-grid-spec.is-video { background: rgb(33 22 54 / 62%); color: #f1e5ff; }
 .sv-song-batch-bar {
-  padding: 6px 12px;
-  border: 1px solid color-mix(in oklab, var(--primary) 16%, var(--border-subtle));
+  padding: 8px 12px;
+  border: 1px solid var(--border);
   border-radius: var(--sv-radius-md);
-  background: color-mix(in oklab, var(--secondary) 55%, var(--card));
-  box-shadow: var(--surface-highlight);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
 }
 .sv-song-batch-bar .sv-song-batch-actions { flex-wrap: wrap; }
 .sv-song-batch-dock { align-self: end; padding: 7px 9px; }
@@ -309,19 +309,19 @@
 }
 
 .sv-track-panel {
-  overflow: visible;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
 }
-.sv-track-panel > [data-slot="data-pagination"] { border-color: var(--border); }
+.sv-track-panel > [data-slot="data-pagination"] { border-color: var(--border-subtle); }
 
 .sv-table.sv-track-table {
-  --table-row-height: 60px;
+  --table-row-height: 58px;
   --table-line: var(--border-subtle);
-  --table-row-hover: color-mix(in oklab, var(--card) 86%, transparent);
-  --sv-track-cover-size: 44px;
+  --table-row-hover: var(--card-hover);
+  --sv-track-cover-size: 42px;
 }
 .sv-table.sv-track-table[data-compact] { --table-row-height: 48px; --sv-track-cover-size: 36px; }
 .sv-table.sv-track-table thead th { padding: 8px 12px; }

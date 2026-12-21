@@ -92,10 +92,10 @@ export function DataPanel({
   }
 
   return <div data-slot="data-panel" className={cn(
-    'min-w-0 rounded-[var(--sv-radius-lg)] border border-[var(--border-subtle)] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] shadow-[var(--surface-highlight),var(--shadow-sm)]',
+    'min-w-0 rounded-[var(--sv-radius-lg)] border border-[var(--border)] bg-card shadow-[var(--shadow-xs)]',
     bulkActions ? 'overflow-clip' : 'overflow-hidden', className,
   )} aria-busy={loading} {...props}>
-    {bulkActions && <div className="sticky top-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--glass-panel-bg)] px-4 py-2 backdrop-blur-md">
+    {bulkActions && <div data-slot="data-bulk-actions" className="sticky top-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--glass-panel-bg)] px-4 py-2 backdrop-blur-md">
       {bulkActions}
     </div>}
     {loading ? <SkeletonBody variant={loadingVariant} count={loadingCount} label={loadingLabel} />

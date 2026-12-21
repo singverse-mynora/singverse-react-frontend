@@ -1,67 +1,76 @@
 .sv-admin-search-form {
   position: relative;
-  grid-column: 2;
-  grid-row: 1;
-  width: min(560px, calc(100cqi - var(--sv-search-reserved)));
+  flex: 1 1 auto;
+  max-width: min(520px, calc(100cqi - var(--sv-search-reserved)));
+  width: 100%;
   min-width: 0;
 }
 
 .sv-search-bar {
   display: flex;
-  min-height: 44px;
+  min-height: 38px;
   align-items: center;
-  padding-inline: 4px 8px;
-  border: 1px solid var(--glass-border-outer);
-  border-radius: var(--sv-radius-pill);
-  background: var(--glass-subtle-bg);
-  box-shadow: var(--surface-highlight), var(--shadow-xs);
+  padding-inline: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-md);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
   transition:
     background-color var(--duration-normal) var(--ease-standard),
     border-color var(--duration-normal) var(--ease-standard),
     box-shadow var(--duration-normal) var(--ease-standard);
 }
 .sv-search-bar:hover {
-  background: var(--glass-panel-bg);
   border-color: var(--control-border);
+}
+.sv-admin-topbar[data-scrolled] .sv-search-bar {
+  background: var(--glass-overlay-bg);
+  border-color: var(--control-border);
+  box-shadow: var(--shadow-md);
+}
+@supports (backdrop-filter: blur(18px)) {
+  .sv-admin-topbar[data-scrolled] .sv-search-bar {
+    backdrop-filter: blur(var(--glass-overlay-blur)) saturate(var(--glass-overlay-sat));
+  }
 }
 .sv-admin-search-form:focus-within .sv-search-bar,
 .sv-search-bar:has(.sv-search-scope-trigger[aria-expanded="true"]) {
   background: var(--card);
   border-color: color-mix(in oklab, var(--primary) 55%, var(--border));
-  box-shadow: var(--control-glow), var(--shadow-sm);
+  box-shadow: var(--control-glow);
 }
 
 .sv-search-scope { position: relative; display: flex; align-items: center; flex: none; }
 .sv-search-scope-trigger {
   display: inline-flex;
-  min-height: 36px;
+  min-height: 28px;
   align-items: center;
-  gap: 5px;
-  padding-inline: 12px;
-  border-radius: var(--sv-radius-pill);
+  gap: 4px;
+  padding-inline: 9px;
+  border-radius: calc(var(--sv-radius-sm) - 2px);
   color: var(--foreground);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 500;
   transition:
     background-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard);
 }
-.sv-search-scope-trigger svg { width: 14px; height: 14px; opacity: 0.72; transition: rotate var(--duration-normal) var(--ease-standard); }
-.sv-search-scope-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) { background: var(--secondary); color: var(--primary); }
+.sv-search-scope-trigger svg { width: 13px; height: 13px; opacity: 0.68; transition: rotate var(--duration-normal) var(--ease-standard); }
+.sv-search-scope-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) { background: var(--secondary); color: var(--foreground); }
 .sv-search-scope-trigger:focus-visible { outline: none; }
 .sv-search-scope-trigger[aria-expanded="true"] svg { rotate: 180deg; }
-.sv-search-divider { flex: none; width: 1px; height: 16px; margin-inline: 4px 12px; background: var(--border); }
+.sv-search-divider { flex: none; width: 1px; height: 15px; margin-inline: 3px 10px; background: var(--border); }
 
 .sv-search-bar input {
   flex: 1;
   min-width: 0;
-  min-height: 40px;
+  min-height: 32px;
   appearance: none;
   border: 0;
   outline: none;
   background: transparent;
   color: var(--foreground);
-  font-size: 14px;
+  font-size: 13.5px;
 }
 .sv-search-bar input:focus-visible { outline: none; }
 .sv-search-bar input::-webkit-search-cancel-button { appearance: none; }
@@ -70,9 +79,9 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 32px;
-  height: 34px;
-  border-radius: var(--sv-radius-pill);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--sv-radius-xs);
   color: var(--muted-foreground);
   transition:
     background-color var(--duration-fast) var(--ease-standard),

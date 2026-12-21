@@ -1,10 +1,10 @@
 .sv-overview {
   container: overview / inline-size;
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 /* --------------------------------------------------------------------------
-   Top Header Bar · Title + Micro Status Pills + Compact Quick Actions
+   Top Header Bar · Title + Status Pills + Crisp Studio Quick Actions
    -------------------------------------------------------------------------- */
 .sv-overview-topbar {
   display: flex;
@@ -37,23 +37,21 @@
   min-height: 26px;
   padding: 2px 10px;
   border-radius: var(--sv-radius-pill);
-  border: 1px solid var(--border-subtle);
-  background: color-mix(in oklab, var(--card) 75%, transparent);
+  border: 1px solid var(--border);
+  background: var(--card);
   color: var(--muted-foreground);
-  font-size: 11px;
-  font-weight: 560;
+  font-size: 12px;
+  font-weight: 500;
   white-space: nowrap;
   transition:
     background-color var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-standard);
+    color var(--duration-fast) var(--ease-standard);
 }
 .sv-overview-micro-pill i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.sv-overview-micro-pill[data-tone="danger"] { background: var(--destructive-surface); color: var(--destructive); border-color: color-mix(in oklab, var(--destructive) 18%, transparent); }
-.sv-overview-micro-pill[data-tone="warning"] { background: var(--warning-surface); color: var(--warning); border-color: color-mix(in oklab, var(--warning) 18%, transparent); }
-.sv-overview-micro-pill:hover { transform: translateY(-1px); border-color: currentColor; }
-.sv-overview-micro-pill:active { transform: scale(0.97); }
+.sv-overview-micro-pill[data-tone="danger"] { background: var(--destructive-surface); color: var(--destructive); border-color: color-mix(in oklab, var(--destructive) 22%, transparent); }
+.sv-overview-micro-pill[data-tone="warning"] { background: var(--warning-surface); color: var(--warning); border-color: color-mix(in oklab, var(--warning) 24%, transparent); }
+.sv-overview-micro-pill:hover { border-color: var(--control-border); color: var(--foreground); }
 
 .sv-overview-quick-actions {
   display: flex;
@@ -65,40 +63,100 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 34px;
-  padding: 0 12px;
-  border-radius: var(--sv-radius-pill);
-  border: 1px solid var(--border-subtle);
-  background: color-mix(in oklab, var(--card) 78%, transparent);
-  color: var(--muted-foreground);
-  font-size: 12px;
-  font-weight: 560;
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: var(--sv-radius-sm);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 12.5px;
+  font-weight: 500;
   white-space: nowrap;
-  box-shadow: var(--surface-highlight);
+  box-shadow: var(--shadow-xs);
   transition:
     background-color var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard),
     transform var(--duration-fast) var(--ease-standard);
 }
-.sv-overview-quick-actions svg { width: 14px; height: 14px; color: var(--primary); flex: none; }
-.sv-overview-quick-actions a:hover { background: var(--secondary); border-color: transparent; color: var(--primary); }
-.sv-overview-quick-actions a:active { transform: scale(0.97); }
+.sv-overview-quick-actions svg { width: 14px; height: 14px; color: var(--muted-foreground); flex: none; }
+.sv-overview-quick-actions a:hover { background: var(--card-hover); border-color: var(--control-border); }
+.sv-overview-quick-actions a:hover svg { color: var(--foreground); }
+.sv-overview-quick-actions a:active { transform: scale(0.98); }
 
 /* --------------------------------------------------------------------------
-   Dynamic Floating Active Tasks Strip (Hidden when idle)
+   KPI Metric Strip · Single Crisp Divided Studio Card
+   -------------------------------------------------------------------------- */
+.sv-overview-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+}
+
+.sv-overview-stat {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px 20px;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+.sv-overview-stat + .sv-overview-stat {
+  border-inline-start: 1px solid var(--border-subtle);
+}
+.sv-overview-stat:hover {
+  background: var(--card-hover);
+}
+.sv-overview-stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 500;
+}
+.sv-overview-stat-head svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  opacity: 0.72;
+}
+.sv-overview-stat strong {
+  color: var(--foreground);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.sv-overview-stat[data-tone="warning"] strong { color: var(--warning); }
+.sv-overview-stat[data-tone="accent"] strong { color: var(--brand-accent); }
+.sv-overview-stat small {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Dynamic Active Tasks Strip (Hidden when idle)
    -------------------------------------------------------------------------- */
 .sv-overview-task-bar {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   min-width: 0;
-  padding: 8px 14px;
-  border-radius: var(--sv-radius-pill);
-  border: 1px solid var(--border-subtle);
-  background: color-mix(in oklab, var(--card) 86%, transparent);
-  box-shadow: var(--surface-highlight), var(--shadow-xs);
-  font-size: 12px;
+  padding: 9px 14px;
+  border-radius: var(--sv-radius-md);
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+  font-size: 12.5px;
 }
 .sv-overview-task-link {
   display: flex;
@@ -108,9 +166,9 @@
   flex: 1;
 }
 .sv-overview-task-link strong { font-weight: 600; color: var(--foreground); }
-.sv-overview-task-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--primary); }
+.sv-overview-task-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--brand-accent); }
 .sv-overview-task-meta { color: var(--muted-foreground); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.sv-overview-task-progress { width: min(110px, 24%); flex: none; margin-inline-start: auto; }
+.sv-overview-task-progress { width: min(120px, 24%); flex: none; margin-inline-start: auto; }
 .sv-overview-task-more {
   display: inline-flex;
   align-items: center;
@@ -119,34 +177,27 @@
   padding: 2px 8px;
   border-radius: var(--sv-radius-pill);
   background: var(--secondary);
-  color: var(--primary);
+  color: var(--foreground);
   font-size: 11px;
   font-weight: 600;
 }
 .sv-overview-task-more svg { width: 12px; height: 12px; }
 
 /* --------------------------------------------------------------------------
-   Primary Hero Grid · Recently Added + Compact Living Room Card
+   Unified Bento Grid · Consistent Solid Cards
    -------------------------------------------------------------------------- */
-.sv-overview-top, .sv-overview-bottom { display: grid; align-items: start; gap: var(--space-5); }
+.sv-overview-top, .sv-overview-bottom { display: grid; align-items: stretch; gap: var(--space-4); }
 
 .sv-overview-section {
   display: grid;
   align-content: start;
   min-width: 0;
-  gap: var(--space-3);
+  gap: var(--space-4);
   padding: var(--space-5);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border);
   border-radius: var(--sv-radius-lg);
-  background: color-mix(in oklab, var(--card) 84%, transparent);
-  box-shadow: var(--surface-highlight), var(--shadow-sm);
-}
-
-.sv-overview-collections-block {
-  display: grid;
-  align-content: start;
-  min-width: 0;
-  gap: var(--space-3);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
 }
 
 .sv-overview-heading {
@@ -154,55 +205,53 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  min-height: 28px;
+  min-height: 24px;
 }
-.sv-overview-heading h2 { color: var(--foreground); font-size: var(--text-title-md-size); font-weight: 620; letter-spacing: var(--text-title-md-tracking); }
+.sv-overview-heading h2 { color: var(--foreground); font-size: var(--text-title-md-size); font-weight: 600; letter-spacing: var(--text-title-md-tracking); }
 .sv-overview-heading a {
   display: inline-flex;
   align-items: center;
   flex: none;
   gap: 4px;
-  min-height: 28px;
+  min-height: 24px;
   white-space: nowrap;
   font-size: 12px;
-  font-weight: 560;
+  font-weight: 500;
   color: var(--muted-foreground);
   transition: color var(--duration-fast) var(--ease-standard);
 }
-.sv-overview-heading a:hover { color: var(--primary); }
-.sv-overview-heading svg { width: 14px; height: 14px; flex: none; }
+.sv-overview-heading a:hover { color: var(--foreground); }
+.sv-overview-heading svg { width: 13px; height: 13px; flex: none; }
 
-/* Recently Added Showcase */
+/* Recently Added · 1:1 Minimalist Record Shelf */
 .sv-overview-recent-body { display: grid; align-content: start; min-width: 0; }
-.sv-overview-recent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-width: 0; gap: var(--space-4); }
+.sv-overview-recent-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); min-width: 0; gap: var(--space-4); }
 
 .sv-overview-recent-card {
   display: grid;
   min-width: 0;
   align-content: start;
-  gap: 10px;
-  transition: transform var(--duration-normal) var(--ease-standard);
+  gap: 8px;
 }
-.sv-overview-recent-card:hover { transform: translateY(-2px); }
 
-.sv-overview-caption { display: grid; min-width: 0; gap: 2px; padding-inline: 2px; }
+.sv-overview-caption { display: grid; min-width: 0; gap: 2px; }
 
 .sv-overview-cover {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1;
   overflow: hidden;
   border-radius: var(--sv-radius-md);
   border: 1px solid var(--border-subtle);
-  background: radial-gradient(ellipse at 40% 0%, #2c2f44, #141622 76%);
+  background: var(--muted);
   color: #fff;
-  box-shadow: var(--shadow-xs);
-  transition: box-shadow var(--duration-normal) var(--ease-standard);
+  transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-normal) var(--ease-standard);
 }
-.sv-overview-recent-card:hover .sv-overview-cover { box-shadow: var(--shadow-md); }
-.sv-overview-cover[data-audio] { background: var(--sv-audio-frame); }
+.sv-overview-recent-card:hover .sv-overview-cover {
+  border-color: var(--control-border);
+  box-shadow: var(--shadow-sm);
+}
 .sv-overview-cover [data-slot="song-cover"] { transition: transform var(--duration-moderate) var(--ease-standard); }
 .sv-overview-cover:is(:hover, :focus-visible) [data-slot="song-cover"] { transform: scale(1.03); }
 
@@ -212,7 +261,7 @@
   content: '';
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(to top, rgb(10 12 22 / 38%), rgb(10 12 22 / 14%));
+  background: linear-gradient(to top, rgb(0 0 0 / 34%), transparent 56%);
   transition: opacity var(--duration-normal) var(--ease-standard);
 }
 .sv-overview-cover:is(:hover, :focus-visible)::after { opacity: 1; }
@@ -221,46 +270,34 @@
   position: absolute;
   inset: 8px auto auto 8px;
   z-index: 1;
-  background: rgb(16 18 28 / 54%);
-  color: rgb(255 255 255 / 92%);
-  border: 1px solid rgb(255 255 255 / 16%);
-  backdrop-filter: blur(10px);
+  background: rgb(16 18 24 / 68%);
+  color: rgb(255 255 255 / 94%);
+  border: 1px solid rgb(255 255 255 / 14%);
+  backdrop-filter: blur(8px);
   font-size: 10px;
-  padding: 2px 7px;
+  padding: 2px 6px;
 }
 
 .sv-overview-play {
   position: absolute;
   z-index: 2;
-  inset: 50% auto auto 50%;
-  translate: -50% -50%;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 34px;
-  padding-inline: 14px;
-  border: 1px solid rgb(255 255 255 / 32%);
-  border-radius: var(--sv-radius-pill);
-  background: rgb(20 24 38 / 68%);
-  backdrop-filter: blur(14px) saturate(160%);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 24%);
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    opacity var(--duration-normal) var(--ease-standard),
-    translate var(--duration-normal) var(--ease-standard);
-}
-.sv-overview-play svg { width: 13px; height: 13px; flex: none; }
-.sv-overview-cover:is(:hover, :focus-visible) .sv-overview-play {
-  background: color-mix(in oklab, var(--primary) 88%, rgb(255 255 255 / 12%));
-  border-color: rgb(255 255 255 / 35%);
+  inset: auto 8px 8px auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
   color: var(--primary-foreground);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 24%);
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-normal) var(--ease-standard);
 }
+.sv-overview-play svg { width: 14px; height: 14px; transform: translateX(1px); }
+.sv-overview-cover:hover .sv-overview-play { transform: scale(1.06); }
 @media (hover: hover) and (pointer: fine) {
-  .sv-overview-cover:not(:is(:hover, :focus-visible)) .sv-overview-play { opacity: 0; translate: -50% calc(-50% + 6px); }
+  .sv-overview-cover:not(:is(:hover, :focus-visible)) .sv-overview-play { opacity: 0; transform: translateY(4px); }
 }
 
 .sv-overview-empty {
@@ -270,8 +307,9 @@
   gap: var(--space-3);
   min-height: 120px;
   color: var(--muted-foreground);
+  font-size: 13px;
 }
-.sv-overview-empty svg { width: 20px; height: 20px; opacity: 0.6; }
+.sv-overview-empty svg { width: 18px; height: 18px; opacity: 0.6; }
 
 /* Compact Living Room Scene Card */
 .sv-overview-living {
@@ -289,18 +327,18 @@
   padding: 12px;
   border-radius: var(--sv-radius-md);
   border: 1px solid var(--border-subtle);
-  background: color-mix(in oklab, var(--secondary) 55%, var(--card));
+  background: var(--muted);
 }
 
 .sv-overview-living-icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--sv-radius-sm);
-  background: color-mix(in oklab, var(--card) 80%, transparent);
-  color: var(--primary);
-  box-shadow: var(--shadow-xs);
+  background: var(--card);
+  border: 1px solid var(--border-subtle);
+  color: var(--foreground);
 }
 
 .sv-overview-living-copy {
@@ -315,9 +353,9 @@
   align-items: center;
   gap: 7px;
   min-width: 0;
-  font-size: 14px;
+  font-size: 13.5px;
 }
-.sv-overview-living-title strong { font-weight: 620; color: var(--foreground); }
+.sv-overview-living-title strong { font-weight: 600; color: var(--foreground); }
 .sv-overview-living-title i {
   width: 7px;
   height: 7px;
@@ -329,7 +367,6 @@
 .sv-overview-living-stage[data-tone="online"] .sv-overview-living-title i {
   background: var(--success);
   opacity: 1;
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--success) 20%, transparent);
 }
 .sv-overview-living-stage[data-tone="warning"] .sv-overview-living-title i {
   background: var(--warning);
@@ -343,7 +380,7 @@
   background: var(--success-surface);
   color: var(--success);
   font-size: 11px;
-  font-weight: 560;
+  font-weight: 500;
 }
 .sv-overview-living-stage[data-tone="warning"] .sv-overview-living-chip {
   background: var(--warning-surface);
@@ -351,18 +388,19 @@
 }
 .sv-overview-living-retry {
   width: fit-content;
-  color: var(--primary);
+  color: var(--foreground);
   font-size: 11px;
   font-weight: 600;
+  text-decoration: underline;
 }
 
 .sv-overview-qr-button {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--sv-radius-sm);
-  color: var(--primary);
+  color: var(--foreground);
 }
-.sv-overview-qr-button svg { width: 18px; height: 18px; }
+.sv-overview-qr-button svg { width: 17px; height: 17px; }
 
 .sv-overview-living-actions {
   display: flex;
@@ -371,10 +409,10 @@
   gap: var(--space-2);
 }
 .sv-overview-living-actions [data-slot="button"] {
-  min-height: 36px;
+  min-height: 34px;
   gap: 6px;
   padding-inline: 12px;
-  font-size: 12px;
+  font-size: 12.5px;
 }
 .sv-overview-living-actions svg { width: 14px; height: 14px; }
 
@@ -386,17 +424,19 @@
   min-width: 0;
   align-items: center;
   gap: var(--space-3);
-  min-height: 54px;
+  min-height: 52px;
   padding: 6px 8px;
   border-radius: var(--sv-radius-sm);
   font-size: 13px;
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
-.sv-overview-line:is(:hover, :focus-within) { background: color-mix(in oklab, var(--foreground) 4%, transparent); }
-.sv-overview-line small { color: var(--muted-foreground); font-size: 11px; }
+.sv-overview-line:is(:hover, :focus-within) { background: var(--muted); }
+.sv-overview-line small { color: var(--muted-foreground); font-size: 12px; }
 .sv-overview-ranking { display: grid; gap: 2px; }
-.sv-overview-rank { width: 22px; flex: none; color: var(--muted-foreground); font-size: 16px; text-align: center; font-weight: 650; font-variant-numeric: tabular-nums; }
-.sv-overview-ranking .sv-overview-line:nth-child(-n+3) .sv-overview-rank { color: var(--primary); }
+.sv-overview-rank { width: 22px; flex: none; color: var(--muted-foreground); font-size: 14px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sv-overview-ranking .sv-overview-line:first-child .sv-overview-rank { color: var(--brand-accent); }
+.sv-overview-ranking .sv-overview-line:nth-child(2) .sv-overview-rank,
+.sv-overview-ranking .sv-overview-line:nth-child(3) .sv-overview-rank { color: var(--foreground); }
 @media (hover: hover) and (pointer: fine) {
   .sv-overview-ranking .sv-overview-line:not(:is(:hover, :focus-within)) [data-slot="button"] { opacity: 0; }
 }
@@ -404,7 +444,7 @@
 .sv-overview-collections {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 .sv-overview-collections.is-column {
   grid-template-columns: minmax(0, 1fr);
@@ -415,27 +455,34 @@
   align-items: center;
   gap: var(--space-3);
   min-width: 0;
-  min-height: 56px;
-  padding: 10px 12px;
+  min-height: 54px;
+  padding: 9px 11px;
   border-radius: var(--sv-radius-md);
   border: 1px solid var(--border-subtle);
-  background: color-mix(in oklab, var(--card) 75%, transparent);
-  box-shadow: var(--surface-highlight);
+  background: var(--card-hover);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
 }
-.sv-overview-collection-card.is-favorites {
-  background: color-mix(in oklab, var(--secondary) 52%, var(--card));
+.sv-overview-collection-card:hover {
+  background: var(--muted);
+  border-color: var(--control-border);
+}
+.sv-overview-collection-card.is-favorites .sv-overview-collection-icon {
+  background: var(--brand-accent-surface);
+  color: var(--brand-accent);
 }
 .sv-overview-collection-icon {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   flex: none;
   border-radius: var(--sv-radius-sm);
   background: var(--secondary);
-  color: var(--primary);
+  color: var(--foreground);
 }
-.sv-overview-collection-icon svg { width: 16px; height: 16px; }
+.sv-overview-collection-icon svg { width: 15px; height: 15px; }
 .sv-overview-collection-copy {
   display: grid;
   min-width: 0;
@@ -443,45 +490,46 @@
   gap: 1px;
 }
 .sv-overview-collection-copy strong { font-size: 13px; font-weight: 600; color: var(--foreground); }
-.sv-overview-collection-copy small { font-size: 11px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.sv-overview-collection-copy small { font-size: 11.5px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
 .sv-overview-collection-arrow {
   width: 14px;
   height: 14px;
   flex: none;
   color: var(--muted-foreground);
-  opacity: 0.55;
+  opacity: 0.5;
   transition: transform var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard);
 }
 .sv-overview-collection-card:hover .sv-overview-collection-arrow {
   transform: translateX(2px);
   opacity: 1;
-  color: var(--primary);
+  color: var(--foreground);
 }
 
-@container overview (width >= 720px) {
-  .sv-overview-top { grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr); }
-  .sv-overview-bottom:not(.is-single) { grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr); }
+@container overview (width >= 760px) {
+  .sv-overview-top { grid-template-columns: minmax(0, 2fr) minmax(276px, 1fr); }
+  .sv-overview-bottom:not(.is-single) { grid-template-columns: minmax(0, 1.5fr) minmax(276px, 1fr); }
+}
+
+@container overview (width < 760px) {
+  .sv-overview-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sv-overview-stat:nth-child(odd) { border-inline-start: 0; }
+  .sv-overview-stat:nth-child(n+3) { border-block-start: 1px solid var(--border-subtle); }
+  .sv-overview-recent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (width <= 710px) {
   .sv-overview { gap: var(--space-4); }
   .sv-overview-top, .sv-overview-bottom { gap: var(--space-3); }
   .sv-overview-section { padding: var(--space-4); }
+  .sv-overview-stat { padding: 13px 14px; }
+  .sv-overview-stat strong { font-size: 20px; }
   .sv-overview-recent-grid { gap: var(--space-3); }
 }
 
 @media (width <= 480px) {
   .sv-overview-recent-grid {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: calc((100% - 12px) / 1.55);
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: inline proximity;
-    scrollbar-width: thin;
-    padding-block: 2px 6px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .sv-overview-recent-grid > * { scroll-snap-align: start; }
   .sv-overview-quick-actions { width: 100%; }
   .sv-overview-quick-actions a { flex: 1 1 auto; justify-content: center; }
 }

@@ -1,0 +1,414 @@
+.sv-cache-page {
+  gap: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   Summary Card · Clean Two-Zone Storage + Policy Overview
+   -------------------------------------------------------------------------- */
+.sv-cache-summary {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+}
+
+.sv-cache-summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.sv-cache-storage,
+.sv-cache-policy {
+  display: grid;
+  align-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px 20px;
+}
+
+.sv-cache-policy {
+  border-inline-start: 1px solid var(--border-subtle);
+}
+
+.sv-cache-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sv-cache-block-head h2 {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.sv-cache-usage-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.sv-cache-usage-value strong {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-cache-usage-value span {
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-cache-usage-bar {
+  display: grid;
+  gap: 6px;
+}
+
+.sv-cache-usage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-cache-policy-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sv-cache-policy-meta {
+  display: grid;
+  gap: 2px;
+}
+
+.sv-cache-policy-meta h2 {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.sv-cache-policy-meta strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.sv-cache-policy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sv-cache-settings-form {
+  display: grid;
+  gap: 14px;
+  padding: 16px 20px 18px;
+  border-block-start: 1px solid var(--border-subtle);
+  background: var(--card-hover);
+}
+
+.sv-cache-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.sv-cache-settings-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.sv-cache-settings-field :is(input, select) {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Unified Table Card Header · Tabs + Inline Search & Type Filter
+   -------------------------------------------------------------------------- */
+.sv-cache-panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+}
+
+.sv-cache-panel [data-slot="data-panel"] {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sv-cache-list-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 16px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.sv-cache-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sv-cache-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding-inline: 10px;
+  border-radius: var(--sv-radius-sm);
+  color: var(--muted-foreground);
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.sv-cache-tab:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.sv-cache-tab[aria-selected="true"] {
+  background: var(--secondary);
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.sv-cache-tab small {
+  padding: 0 6px;
+  border-radius: var(--sv-radius-pill);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-cache-tab[aria-selected="true"] small {
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.sv-cache-tools {
+  display: flex;
+  flex: 1 1 260px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sv-cache-search {
+  flex: 0 1 240px;
+  min-width: 160px;
+}
+
+.sv-cache-search [data-slot="search-toolbar-row"] {
+  width: 100%;
+}
+
+.sv-cache-search form {
+  width: 100%;
+  min-height: 32px;
+}
+
+.sv-cache-type-select {
+  height: 32px;
+  min-block-size: 32px !important;
+  font-size: 12.5px !important;
+  padding-inline: 10px 26px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Cache Entries Table Polish
+   -------------------------------------------------------------------------- */
+.sv-cache-table {
+  --table-row-height: 58px;
+}
+
+.sv-cache-song-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sv-cache-song-trigger {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  border-radius: var(--sv-radius-xs);
+}
+
+.sv-cache-song-trigger:hover .sv-cache-song-title {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sv-cache-song-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 1px;
+}
+
+.sv-cache-song-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.sv-cache-song-artist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.sv-cache-chevron {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--muted-foreground);
+  opacity: 0.7;
+  transition: transform var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard);
+}
+
+.sv-cache-song-trigger:hover .sv-cache-chevron {
+  opacity: 1;
+}
+
+.sv-cache-format-primary {
+  font-size: 13px;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.sv-cache-format-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+.sv-cache-size-primary {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-cache-size-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-cache-protections {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.sv-cache-access {
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-cache-detail-drawer {
+  padding: 12px 16px 14px;
+  background: var(--card-hover);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.sv-cache-detail-drawer dt {
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.sv-cache-detail-drawer dd {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+@media (width <= 860px) {
+  .sv-cache-summary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sv-cache-policy {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--border-subtle);
+  }
+  .sv-cache-settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width <= 640px) {
+  .sv-cache-storage,
+  .sv-cache-policy,
+  .sv-cache-settings-form,
+  .sv-cache-list-bar {
+    padding-inline: 14px;
+  }
+  .sv-cache-tools {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+  .sv-cache-search {
+    flex: 1 1 160px;
+  }
+}

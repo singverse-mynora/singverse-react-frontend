@@ -70,10 +70,10 @@
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border);
   border-radius: var(--sv-radius-md);
-  background: color-mix(in oklab, var(--card) 86%, transparent);
-  box-shadow: var(--surface-highlight), var(--shadow-xs);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
 }
 .sv-detail-spec-icon {
   display: grid;

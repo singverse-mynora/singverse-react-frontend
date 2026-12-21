@@ -46,7 +46,7 @@ export function NavigationLinks({ active, review, statuses, indicatorId, onChoos
         <Icon aria-hidden="true" />
         <span className="sv-admin-nav-label sv-sidebar-copy">{label}</span>
         {organize && <ReviewCountBadge count={review} />}
-        {status && <span className={status.tone !== 'idle' ? 'sv-sidebar-status-dot sv-status-breathe sv-sidebar-copy' : 'sv-sidebar-status-dot sv-sidebar-copy'}
+        {status && <span className="sv-sidebar-status-dot sv-sidebar-copy"
           data-tone={status.tone} aria-hidden="true" title={status.text} />}
       </Link>
     })}
@@ -210,10 +210,10 @@ export function AdminSidebar({ account, active, collapsed, onCollapse, review, c
         title={collapsed ? undefined : collapseLabel + ' (⌘B / Ctrl+B)'} data-sidebar-tooltip={collapseLabel} data-sidebar-detail="⌘B / Ctrl+B"
         aria-keyshortcuts="Meta+B Control+B" aria-expanded={!collapsed} aria-controls="sv-admin-sidebar-navigation" onClick={onCollapse}><CollapseIcon aria-hidden="true" /></button>
       <Link to={overviewEntry.path} className="sv-admin-brand sv-sidebar-copy" aria-label="SingVerse 家庭音乐中心首页" tabIndex={collapsed ? -1 : undefined}>
-        <img src="/assets/brand/logo-mark.svg" width="22" height="22" alt="" /><span>SingVerse<span className="text-primary">.</span></span>
+        <img src="/assets/brand/logo-mark.svg" width="22" height="22" alt="" /><span>SingVerse<span className="sv-brand-dot">.</span></span>
       </Link>
       <span className="sv-admin-online sv-sidebar-copy" title="NAS 已连接" aria-label="NAS 已连接">
-        <i className="sv-status-breathe" aria-hidden="true" />
+        <i aria-hidden="true" />
       </span>
     </div>
     <SidebarNavigation active={active} review={review} statuses={status} />

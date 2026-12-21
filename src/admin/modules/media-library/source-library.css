@@ -17,18 +17,17 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding: 16px 16px 14px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border);
   border-radius: var(--sv-radius-lg);
-  background: color-mix(in oklab, var(--card) 86%, transparent);
-  box-shadow: var(--surface-highlight), var(--shadow-sm);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
   transition:
-    transform var(--duration-normal) var(--ease-standard),
     box-shadow var(--duration-normal) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard);
 }
 .sv-source-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--surface-highlight), var(--shadow-md);
+  border-color: var(--control-border);
+  box-shadow: var(--shadow-sm);
 }
 .sv-source-card .sv-source-scan-progress {
   position: absolute;

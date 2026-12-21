@@ -81,7 +81,7 @@ export function AcquireWorkspace({ account, counts, children }: {
   return <AcquireWorkspaceContext.Provider value={{ account, status, refreshStatus, popup, setPopup, headerActions }}>
     <div ref={root} className="sv-acquire-workspace">
       <header className="sv-acquire-header">
-        <CenterNavigation label="加歌与片源" tabs={acquireTabs} counts={counts} pills />
+        <CenterNavigation label="加歌与片源" tabs={acquireTabs} counts={counts} />
         {online ? <div role="group" aria-label="下载配置" className="sv-acquire-status">
           <TargetMenu onError={setDirectoryError} />
           <div className="sv-acquire-chip sv-acquire-source">

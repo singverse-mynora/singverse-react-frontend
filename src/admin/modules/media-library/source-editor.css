@@ -1,0 +1,491 @@
+/* ==========================================================================
+   Source Editor Wizard · Modern Minimalist Music Studio
+   ========================================================================== */
+
+.sv-source-wizard-dialog {
+  max-width: 580px;
+}
+
+.sv-source-wizard-header {
+  display: grid;
+  gap: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Connected Horizontal Stepper (Replaces redundant pills + repeated heading)
+   -------------------------------------------------------------------------- */
+.sv-source-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.sv-source-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.sv-source-step-index {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.sv-source-step-index svg {
+  width: 12px;
+  height: 12px;
+}
+
+.sv-source-step-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sv-source-step[data-state="active"] {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.sv-source-step[data-state="active"] .sv-source-step-index {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.sv-source-step[data-state="done"] {
+  color: var(--foreground);
+}
+
+.sv-source-step[data-state="done"] .sv-source-step-index {
+  border-color: color-mix(in oklab, var(--success) 35%, var(--border));
+  background: var(--success-surface);
+  color: var(--success);
+}
+
+.sv-source-step-line {
+  flex: 1;
+  height: 1px;
+  min-width: 10px;
+  background: var(--border);
+}
+
+.sv-source-step[data-state="done"] .sv-source-step-line {
+  background: color-mix(in oklab, var(--success) 45%, var(--border));
+}
+
+/* --------------------------------------------------------------------------
+   Source Type Selector Cards (Local vs WebDAV)
+   -------------------------------------------------------------------------- */
+.sv-source-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sv-source-type-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-md);
+  background: var(--card-hover);
+  color: var(--foreground);
+  text-align: left;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.sv-source-type-card:hover:not(:disabled) {
+  border-color: var(--control-border);
+  background: var(--card);
+}
+
+.sv-source-type-card[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--primary), var(--shadow-xs);
+}
+
+.sv-source-type-card:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sv-source-type-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: var(--sv-radius-sm);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.sv-source-type-card[aria-pressed="true"] .sv-source-type-icon {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.sv-source-type-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sv-source-type-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sv-source-type-copy strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sv-source-type-copy small {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+/* --------------------------------------------------------------------------
+   Fields, Folder Drop-Slot & Credential Pair
+   -------------------------------------------------------------------------- */
+.sv-source-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.sv-source-field-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.sv-source-field-optional {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.sv-source-folder-slot {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  padding: 10px 12px;
+  border: 1px dashed var(--control-border);
+  border-radius: var(--sv-radius-md);
+  background: var(--card-hover);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.sv-source-folder-slot[data-selected] {
+  border-style: solid;
+  border-color: var(--border);
+  background: var(--card);
+}
+
+.sv-source-folder-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sv-source-folder-badge {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: var(--sv-radius-sm);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.sv-source-folder-slot[data-selected] .sv-source-folder-badge {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+.sv-source-folder-badge svg {
+  width: 15px;
+  height: 15px;
+}
+
+.sv-source-folder-text {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+
+.sv-source-folder-path {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+.sv-source-folder-placeholder {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.sv-source-folder-hint {
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+}
+
+.sv-source-cred-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sv-source-password-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.sv-source-password-wrap input {
+  padding-inline-end: 36px;
+}
+
+.sv-source-password-toggle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 2px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  color: var(--muted-foreground);
+  border-radius: var(--sv-radius-xs);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.sv-source-password-toggle:hover {
+  color: var(--foreground);
+}
+
+.sv-source-password-toggle svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* --------------------------------------------------------------------------
+   Step 2 · Method Cards & Settings Blocks
+   -------------------------------------------------------------------------- */
+.sv-source-block {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-md);
+  background: var(--card-hover);
+}
+
+.sv-source-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sv-source-block-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sv-source-block-copy strong,
+.sv-source-block-copy label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.sv-source-block-copy p {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.45;
+}
+
+.sv-source-schedule-details {
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-md);
+  background: var(--card-hover);
+  overflow: hidden;
+}
+
+.sv-source-schedule-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  list-style: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.sv-source-schedule-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.sv-source-schedule-summary-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.sv-source-schedule-summary-meta svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.sv-source-schedule-details[open] .sv-source-schedule-summary-meta svg {
+  transform: rotate(180deg);
+}
+
+.sv-source-schedule-body {
+  display: grid;
+  gap: 10px;
+  padding: 0 16px 14px;
+  border-block-start: 1px solid var(--border-subtle);
+  padding-block-start: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Step 3 · Clean Review Summary Card
+   -------------------------------------------------------------------------- */
+.sv-source-review-card {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-lg);
+  background: var(--card);
+}
+
+.sv-source-review-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--card-hover);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.sv-source-review-list {
+  display: grid;
+  padding-inline: 16px;
+}
+
+.sv-source-review-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 10px;
+  font-size: 13px;
+}
+
+.sv-source-review-row + .sv-source-review-row {
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.sv-source-review-row dt {
+  color: var(--muted-foreground);
+  font-size: 12.5px;
+}
+
+.sv-source-review-row dd {
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   Footer Split Alignment
+   -------------------------------------------------------------------------- */
+.sv-source-footer {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sv-source-footer-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+@media (width <= 540px) {
+  .sv-source-type-grid,
+  .sv-source-cred-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sv-source-stepper {
+    gap: 4px;
+  }
+  .sv-source-step-line {
+    display: none;
+  }
+  .sv-source-folder-slot {
+    flex-wrap: wrap;
+  }
+  .sv-source-review-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

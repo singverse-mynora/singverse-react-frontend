@@ -1,4 +1,4 @@
-import { ArrowUpRight, LoaderCircle, LogOut, Menu, Mic, Sparkles } from 'lucide-react'
+import { ArrowUpRight, LoaderCircle, LogOut, Menu, Sparkles } from 'lucide-react'
 import { motion } from 'motion/react'
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, Outlet, useLocation, useNavigate, useNavigation, useOutletContext } from 'react-router'
@@ -206,9 +206,6 @@ export function AdminShell({ account }: { account: Account }) {
           <MobileNavigation active={active} count={taskCount} review={sidebarReview} onAssistant={() => setAssistantOpen(true)} signingOut={signingOut} onLogout={() => void logout()} />
           <h1 className="sr-only">{section.label}</h1>
           <GlobalSearch account={account.username} locationSearch={locationSearch} locationScope={locationScope} onSearch={submitSearch} />
-          <a className="sv-admin-party-link" href="/party/" target="_blank" rel="noopener" aria-label="亲友点歌">
-            <span>亲友点歌</span><ArrowUpRight className="sv-admin-party-arrow" aria-hidden="true" /><Mic className="sv-admin-party-mic" aria-hidden="true" />
-          </a>
         </header>
         <main id="main-content" ref={main} tabIndex={-1} className="sv-admin-main" data-acquire={acquiring || undefined} onScroll={event => setMainScrolled(event.currentTarget.scrollTop > 0)}>
           {error && <Alert variant="destructive" className="mb-4"><AlertDescription>{error}</AlertDescription></Alert>}

@@ -14,7 +14,7 @@ export function HomeView() {
 
   return <main className="sv-login">
     <div className="sv-login-theme"><ThemeToggle /></div>
-    <section className="sv-login-card sv-glass-panel sv-motion-route" aria-label="SingVerse 家庭音乐中心">
+    <section className="sv-login-card sv-motion-route" aria-label="SingVerse 家庭音乐中心">
       <header className="sv-login-brand">
         <img src="/assets/brand/logo-mark.svg" width="38" height="38" alt="" />
         <strong>SingVerse<span>.</span></strong>

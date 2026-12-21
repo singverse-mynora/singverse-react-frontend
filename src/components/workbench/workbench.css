@@ -12,9 +12,8 @@
     border-radius: var(--sv-radius-sm);
     background-color: var(--control-bg);
     color: var(--foreground);
-    padding-inline: 12px;
-    font-size: 14px;
-    box-shadow: var(--surface-highlight);
+    padding-inline: 11px;
+    font-size: 13.5px;
     transition:
       background-color var(--duration-fast) var(--ease-standard),
       border-color var(--duration-fast) var(--ease-standard),
@@ -79,14 +78,14 @@
 
 .sv-table[data-compact] { --table-row-height: 48px; }
 .sv-table thead th {
-  padding: 12px 14px 10px;
+  padding: 10px 14px;
   text-align: start;
   white-space: nowrap;
-  font-size: var(--text-micro-size);
-  font-weight: 560;
-  letter-spacing: var(--text-micro-tracking);
+  font-size: var(--text-caption-size);
+  font-weight: 500;
   color: var(--muted-foreground);
-  border-block-end: 1px solid var(--table-line);
+  background: color-mix(in oklab, var(--muted) 42%, var(--card));
+  border-block-end: 1px solid var(--border);
 }
 .sv-table tbody > tr { --table-row-surface: transparent; }
 .sv-table tbody > tr:not(.sv-table-expanded, .sv-table-empty):hover { --table-row-surface: var(--table-row-hover); }
@@ -214,10 +213,10 @@
   gap: 2px;
   min-width: 0;
   max-width: 100%;
-  padding: 3px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--sv-radius-md);
-  background: color-mix(in oklab, var(--muted) 72%, transparent);
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-sm);
+  background: var(--muted);
 }
 
 .sv-segmented > :is(a, button) {
@@ -228,12 +227,12 @@
   justify-content: center;
   flex: none;
   gap: 6px;
-  min-height: 32px;
-  padding-inline: 12px;
-  border-radius: var(--sv-radius-sm);
+  min-height: 30px;
+  padding-inline: 10px;
+  border-radius: calc(var(--sv-radius-sm) - 2px);
   color: var(--muted-foreground);
   font-size: 13px;
-  font-weight: 540;
+  font-weight: 500;
   white-space: nowrap;
   transition: color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
 }
@@ -271,9 +270,8 @@
 
 .sv-search-capsule {
   border: 1px solid var(--border);
-  border-radius: var(--sv-radius-md);
-  background-color: color-mix(in oklab, var(--card) 72%, var(--muted));
-  box-shadow: var(--surface-highlight);
+  border-radius: var(--sv-radius-sm);
+  background-color: var(--card);
   transition:
     background-color var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard),

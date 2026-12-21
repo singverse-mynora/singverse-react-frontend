@@ -7,7 +7,6 @@
   padding: max(48px, env(safe-area-inset-top)) var(--space-4) max(32px, env(safe-area-inset-bottom));
   isolation: isolate;
   background-color: var(--background);
-  background-image: var(--bg-ambient);
 }
 
 .sv-login-theme {
@@ -18,13 +17,15 @@
 }
 
 .sv-login-card {
-  width: min(100%, 420px);
+  width: min(100%, 400px);
   min-width: 0;
   display: grid;
   gap: var(--space-6);
-  padding: clamp(22px, 5vw, 32px);
+  padding: clamp(24px, 5vw, 32px);
+  border: 1px solid var(--border);
   border-radius: var(--sv-radius-xl);
-  box-shadow: var(--surface-highlight), var(--shadow-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-md);
 }
 
 .sv-login-brand {
@@ -40,7 +41,7 @@
   line-height: 1.1;
   color: var(--foreground);
 }
-.sv-login-brand strong span { color: var(--primary); }
+.sv-login-brand strong span { color: var(--brand-accent); }
 
 .sv-login-links {
   display: flex;

@@ -4,6 +4,9 @@
   container: acquire / inline-size;
   isolation: isolate;
   display: flex;
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
   min-width: 0;
   min-height: 100%;
   flex-direction: column;
@@ -16,28 +19,15 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 16px;
-  padding-block-end: var(--space-3);
-  border-block-end: 1px solid var(--border-subtle);
+  border-block-end: 1px solid var(--border);
 }
-.sv-acquire-header .sv-center-tabs[data-pills] {
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
+.sv-acquire-header .sv-center-tabs {
+  width: auto;
+  max-width: none;
   margin: 0;
-  padding: 0;
-  border: 0;
-  overflow: visible;
+  padding-block-end: 4px;
+  border-block-end: 0;
 }
-.sv-acquire-header .sv-center-tabs[data-pills] a {
-  min-height: 36px;
-  padding-inline: 12px;
-  border-radius: 999px;
-  font-weight: 600;
-}
-.sv-acquire-header .sv-center-tabs a:is(:hover, :focus-visible) { background: var(--card); }
-.sv-acquire-header .sv-center-tabs a[aria-current="page"] { background: var(--primary); color: var(--primary-foreground); }
-.sv-acquire-header a[aria-current="page"] .sv-tab-count { background: rgb(255 255 255 / 23%); color: inherit; }
-.sv-acquire-header a[aria-current="page"]:focus-visible { outline-offset: 2px; }
 
 .sv-acquire-status { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 8px; margin-inline-start: auto; }
 .sv-acquire-header-actions, .sv-acquire-actions { display: flex; min-width: 0; max-width: 100%; align-items: center; gap: 8px; }
@@ -138,10 +128,10 @@
 
 .sv-lx-page { display: flex; flex: 1 0 auto; flex-direction: column; gap: var(--space-4); }
 .sv-lx-work {
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border);
   border-radius: var(--sv-radius-lg);
-  background: color-mix(in oklab, var(--card) 84%, transparent);
-  box-shadow: var(--surface-highlight), var(--shadow-sm);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
 }
 .sv-lx-toolbar {
   position: relative;
@@ -233,6 +223,58 @@
 .sv-lx-empty-icon svg { width: 22px; height: 22px; }
 .sv-lx-empty .sv-lx-example { border-radius: 999px; color: var(--primary); font-size: 13px; }
 .sv-lx-work .sv-lx-list { border: 0; border-radius: 15px; background: transparent; box-shadow: none; }
+
+@media (width > 860px) and (height > 620px) {
+  .sv-admin-main[data-acquire]:has(.sv-lx-work:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-block-end: var(--space-4);
+  }
+  .sv-admin-main[data-acquire]:has(.sv-lx-work:not([hidden])) .sv-acquire-workspace,
+  .sv-admin-main[data-acquire]:has(.sv-lx-work:not([hidden])) .sv-route-stage,
+  .sv-admin-main[data-acquire]:has(.sv-lx-work:not([hidden])) .sv-lx-page {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .sv-admin-main[data-acquire]:has(.sv-lx-work:not([hidden])) .sv-lx-work:not([hidden]) {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sv-admin-main[data-acquire]:has(.sv-lx-work:not([hidden])) .sv-lx-panel:not([hidden]) {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sv-admin-main[data-acquire]:has(.sv-lx-work:not([hidden])) .sv-lx-list {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sv-admin-main[data-acquire]:has(.sv-lx-work:not([hidden])) .sv-lx-list > [data-slot="data-bulk-actions"] {
+    position: static;
+    flex: none;
+    background: var(--card);
+    backdrop-filter: none;
+  }
+  .sv-admin-main[data-acquire]:has(.sv-lx-work:not([hidden])) .sv-lx-list > ul[aria-label="歌曲列表"] {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  .sv-admin-main[data-acquire]:has(.sv-lx-work:not([hidden])) .sv-lx-list > [data-slot="data-pagination"] {
+    flex: none;
+    background: var(--card);
+  }
+}
 .sv-lx-panel-copy { margin: 9px 14px; font-size: 13px; overflow-wrap: anywhere; }
 .sv-lx-preview-heading { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-block-end: 1px solid var(--border); }
 .sv-lx-page .sv-lx-notice { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block: 3px; }
@@ -244,7 +286,7 @@
 .sv-lx-queue-filters [aria-checked="false"] .sv-tab-count { background: var(--muted); color: var(--muted-foreground); }
 .sv-lx-queue-tools .sv-lx-queue-refresh { width: 32px; height: 32px; border-radius: 50%; color: var(--muted-foreground); }
 .sv-lx-queue-tools .sv-lx-queue-refresh:hover { color: var(--primary); }
-.sv-lx-records .sv-lx-queue-list { border-color: var(--border-subtle); background: color-mix(in oklab, var(--card) 86%, transparent); box-shadow: var(--surface-highlight), var(--shadow-sm); }
+.sv-lx-records .sv-lx-queue-list { border-color: var(--border); background: var(--card); box-shadow: var(--shadow-xs); }
 .sv-lx-queue-row {
   position: relative;
   isolation: isolate;

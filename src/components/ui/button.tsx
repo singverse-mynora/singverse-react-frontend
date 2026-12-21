@@ -8,11 +8,11 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255_/_0.2),var(--shadow-xs)] hover:brightness-[1.06]',
-        outline: 'border border-[var(--border)] bg-[color-mix(in_oklab,var(--card)_82%,transparent)] text-foreground shadow-[var(--surface-highlight),var(--shadow-xs)] hover:border-[var(--control-border)] hover:bg-[color-mix(in_oklab,var(--foreground)_4.5%,transparent)]',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklab,var(--primary)_14%,transparent)]',
-        ghost: 'hover:bg-[color-mix(in_oklab,var(--foreground)_5%,transparent)]',
-        destructive: 'bg-destructive text-destructive-foreground shadow-[inset_0_1px_0_rgb(255_255_255_/_0.16),var(--shadow-xs)] hover:brightness-[1.06]',
+        default: 'bg-primary text-primary-foreground shadow-[var(--shadow-xs)] hover:opacity-90',
+        outline: 'border border-[var(--border)] bg-card text-foreground shadow-[var(--shadow-xs)] hover:border-[var(--control-border)] hover:bg-[var(--card-hover)]',
+        secondary: 'bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklab,var(--foreground)_10%,transparent)]',
+        ghost: 'hover:bg-[color-mix(in_oklab,var(--foreground)_5.5%,transparent)]',
+        destructive: 'bg-destructive text-destructive-foreground shadow-[var(--shadow-xs)] hover:opacity-90',
         'destructive-outline': 'border border-destructive/28 bg-[var(--destructive-surface)] text-destructive hover:bg-destructive/15',
       },
       size: {

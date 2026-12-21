@@ -7,13 +7,13 @@
   align-items: center;
   gap: var(--space-3);
   min-inline-size: 0;
-  min-block-size: 70px;
+  min-block-size: 64px;
   margin: 0 var(--space-4) var(--space-3);
   padding: 8px 16px;
-  border: 1px solid var(--glass-border-outer);
-  border-radius: var(--sv-radius-xl);
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-lg);
   background: var(--card);
-  box-shadow: var(--surface-highlight), var(--shadow-md);
+  box-shadow: var(--shadow-md);
   transition:
     background-color var(--duration-normal) var(--ease-standard),
     border-color var(--duration-normal) var(--ease-standard),

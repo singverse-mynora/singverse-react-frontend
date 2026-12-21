@@ -1,0 +1,312 @@
+.sv-platforms-page {
+  gap: var(--space-4);
+}
+
+.sv-platforms-card {
+  display: grid;
+  align-content: start;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+}
+
+.sv-platforms-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 16px 20px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.sv-platforms-card-title {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sv-platforms-card-title h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.sv-platforms-card-title p {
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+  line-height: 1.45;
+}
+
+.sv-platforms-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--sv-radius-pill);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-platforms-head-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.sv-platforms-enable-all {
+  height: 28px;
+  padding-inline: 9px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.sv-platforms-enable-all:hover {
+  color: var(--foreground);
+}
+
+.sv-platforms-grid-wrap {
+  display: grid;
+  gap: 10px;
+  padding: 16px 20px 18px;
+  transition: opacity var(--duration-normal) var(--ease-standard);
+}
+
+.sv-platforms-grid-wrap[data-inactive] {
+  opacity: 0.5;
+}
+
+.sv-platforms-grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sv-platform-item {
+  position: relative;
+  display: flex;
+  min-height: 46px;
+  min-width: 0;
+  cursor: pointer;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-md);
+  background: var(--card-hover);
+  color: var(--muted-foreground);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.sv-platform-item:hover {
+  border-color: var(--control-border);
+  color: var(--foreground);
+}
+
+.sv-platform-item:has(:checked) {
+  border-color: color-mix(in oklab, var(--primary) 34%, var(--border));
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--shadow-xs);
+}
+
+.sv-platform-item:has(:focus-visible) {
+  box-shadow: var(--control-glow);
+}
+
+.sv-platform-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 5px;
+}
+
+.sv-platform-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sv-platforms-rows {
+  display: grid;
+  padding-inline: 20px;
+}
+
+.sv-platform-setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding-block: 14px;
+}
+
+.sv-platform-setting-row + .sv-platform-setting-row {
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.sv-platform-setting-row[data-muted] {
+  opacity: 0.62;
+}
+
+.sv-platform-setting-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.sv-platform-setting-copy label,
+.sv-platform-setting-copy strong {
+  width: fit-content;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.sv-platform-setting-copy p {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.45;
+}
+
+.sv-platform-unit-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.sv-platform-unit-input {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding-inline: 10px 9px;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-sm);
+  background: var(--control-bg);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.sv-platform-unit-input:hover {
+  border-color: var(--control-border);
+}
+
+.sv-platform-unit-input:focus-within {
+  border-color: color-mix(in oklab, var(--primary) 58%, var(--control-border));
+  box-shadow: var(--control-glow);
+}
+
+.sv-platform-unit-input[data-invalid] {
+  border-color: var(--destructive);
+}
+
+.sv-platform-unit-input input {
+  width: 52px;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--foreground);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sv-platform-unit-input input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.sv-platform-unit-input span {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  user-select: none;
+}
+
+.sv-platform-range-sep {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.sv-platforms-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--sv-radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+}
+
+.sv-platforms-footer-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+}
+
+.sv-platforms-footer-status[data-dirty] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.sv-platforms-footer-status[data-dirty]::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--brand-accent);
+}
+
+.sv-platforms-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+@media (width <= 640px) {
+  .sv-platforms-card-head,
+  .sv-platforms-grid-wrap,
+  .sv-platforms-rows {
+    padding-inline: 14px;
+  }
+  .sv-platforms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (width <= 420px) {
+  .sv-platforms-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

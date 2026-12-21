@@ -4,9 +4,8 @@
 
 html:is([data-entry="admin"], [data-entry="downloads"]) body {
   font-family: var(--font-sans);
-  font-weight: 450;
-  background-image: var(--bg-ambient);
-  background-attachment: fixed;
+  font-weight: 400;
+  background-color: var(--background);
 }
 
 html:is([data-entry="admin"], [data-entry="downloads"]) :where(time, progress, input[type="number"]) {

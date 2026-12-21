@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from 'react'
-import { ArrowLeftRight, AudioLines, Disc3, Expand, ListMusic, LoaderCircle, Maximize, Pause, PictureInPicture2, Play, RotateCcw, Settings2, SkipBack, SkipForward, Volume2, VolumeX, X } from 'lucide-react'
+import { ArrowLeftRight, AudioLines, Expand, ListMusic, LoaderCircle, Maximize, Pause, PictureInPicture2, Play, RotateCcw, Settings2, SkipBack, SkipForward, Volume2, VolumeX, X } from 'lucide-react'
 import { SongCover } from '@/components/song-cover'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Slider } from '@/components/ui/slider'
@@ -128,15 +128,7 @@ export function AdminPlayerProvider({ children }: { children: ReactNode }) {
       previous={selection.index > 0} next={selection.index < selection.songs.length - 1}
       queue={queue} jump={jump} onEnded={key => { if (current.current?.sequence === key) jump(1) }}
       toggleMini={toggleMini} switchSide={() => setLeft(value => !value)} onStop={() => select(null)} />
-      : <footer className="sv-player-dock sv-player-idle" aria-label="底部播放坞">
-        <div className="sv-player-identity">
-          <span className="sv-player-idle-icon"><Disc3 aria-hidden="true" /></span>
-          <strong className="sv-player-idle-label">未播放</strong>
-        </div>
-        <div className="sv-player-end">
-          {queue}
-        </div>
-      </footer>}
+      : null}
   </PlayerContext.Provider>
 }
 
